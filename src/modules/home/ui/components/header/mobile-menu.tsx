@@ -16,6 +16,8 @@ interface MenuItem {
 const menuItems: MenuItem[] = [
   { label: "Home", href: "/" },
   { label: "Travel", href: "/travel" },
+  { label: "Portraits", href: "/portraits" },
+  { label: "Portfolio", href: "/portfolio" },
   { label: "Discover", href: "/discover" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },

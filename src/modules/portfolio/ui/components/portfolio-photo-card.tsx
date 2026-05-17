@@ -1,19 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import BlurImage from "@/components/blur-image";
 import { Photo } from "@/db/schema";
 import { cn } from "@/lib/utils";
 import { keyToUrl } from "@/modules/s3/lib/key-to-url";
 
 interface PortfolioPhotoCardProps {
   photo: Photo;
+  onPhotoClick: (photo: Photo) => void;
 }
 
-export function PortfolioPhotoCard({ photo }: PortfolioPhotoCardProps) {
-  const [isLoaded, setIsLoaded] = useState(false);
+export function PortfolioPhotoCard({ photo, onPhotoClick }: PortfolioPhotoCardProps) {
   const [isHovered, setIsHovered] = useState(false);
-
   const imageUrl = keyToUrl(photo.url);
 
   return (
@@ -21,18 +20,18 @@ export function PortfolioPhotoCard({ photo }: PortfolioPhotoCardProps) {
       className="break-inside-avoid mb-4 group cursor-pointer"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      onClick={() => onPhotoClick(photo)}
     >
       <div className="relative overflow-hidden rounded-lg bg-muted" style={{ aspectRatio: String(photo.aspectRatio || 1) }}>
-        <Image
+        <BlurImage
           src={imageUrl}
           alt={photo.title}
           fill
+          blurhash={photo.blurData}
           className={cn(
             "object-cover transition-all duration-300",
-            isLoaded ? "opacity-100" : "opacity-0",
             isHovered ? "scale-105" : "scale-100"
           )}
-          onLoad={() => setIsLoaded(true)}
           sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, (max-width: 1280px) 25vw, 20vw"
         />
 
@@ -52,11 +51,6 @@ export function PortfolioPhotoCard({ photo }: PortfolioPhotoCardProps) {
             )}
           </div>
         </div>
-
-        {/* Loading skeleton */}
-        {!isLoaded && (
-          <div className="absolute inset-0 bg-muted animate-pulse rounded-lg" />
-        )}
       </div>
     </div>
   );

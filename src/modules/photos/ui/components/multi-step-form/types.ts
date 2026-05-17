@@ -17,6 +17,7 @@ export const secondStepSchema = z.object({
   title: z.string().min(1, { message: "Title is required" }),
   description: z.string().min(1, { message: "Description is required" }),
   category: z.enum(["travel", "portraits", "portfolio"]).default("travel"),
+  page: z.string().optional(),
   visibility: z.enum(["private", "public"]).default("private"),
   latitude: z.number().optional(),
   longitude: z.number().optional(),
@@ -95,8 +96,9 @@ export const INITIAL_FORM_VALUES: Partial<PhotoFormData> = {
   url: "",
   title: "",
   description: "",
-  category: "travel",
-  visibility: "private",
+  category: "portfolio",
+  page: "",
+  visibility: "public",
   isFavorite: false,
 };
 

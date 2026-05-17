@@ -32,8 +32,9 @@ export function SecondStep({
     defaultValues: {
       title: initialData?.title || "",
       description: initialData?.description || "",
-      category: initialData?.category || "travel",
-      visibility: initialData?.visibility || "private",
+      category: initialData?.category || "portfolio",
+      page: initialData?.page || "",
+      visibility: initialData?.visibility || "public",
       isFavorite: initialData?.isFavorite || false,
       make: initialData?.make,
       model: initialData?.model,
@@ -117,6 +118,20 @@ export function SecondStep({
                       <option value="portraits">Portraits</option>
                       <option value="portfolio">Portfolio</option>
                     </select>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="page"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Page (Optional)</FormLabel>
+                  <FormControl>
+                    <Input {...field} placeholder="e.g., Weddings, Events, Family" />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

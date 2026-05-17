@@ -8,6 +8,13 @@
       "when": 1775190644280,
       "tag": "0000_abnormal_thunderball",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1776912160363,
+      "tag": "0001_bouncy_paladin",
+      "breakpoints": true
     }
   ]
 }

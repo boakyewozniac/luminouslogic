@@ -5,49 +5,58 @@ import { photos } from "@/db/schema";
 import { TRPCError } from "@trpc/server";
 
 export const portraitsRouter = createTRPCRouter({
-  getCitySets: baseProcedure.query(async ({ ctx }) => {
-    // Get all unique cities that have portrait photos
-    const cityDataRaw = await ctx.db
-      .selectDistinct({
-        city: photos.city,
-        country: photos.country,
-        countryCode: photos.countryCode,
-      })
-      .from(photos)
-      .where(and(eq(photos.category, "portraits"), eq(photos.visibility, "public")))
-      .orderBy(photos.city);
+  getCitySets: baseProcedure
+    .input(z.object({ page: z.string().optional() }).optional())
+    .query(async ({ ctx, input }) => {
+      // Get all unique cities that have portrait photos
+      const whereClause = input?.page
+        ? and(eq(photos.category, "portraits"), eq(photos.page, input.page), eq(photos.visibility, "public"))
+        : and(eq(photos.category, "portraits"), eq(photos.visibility, "public"));
 
-    // Filter out null cities
-    const cityData = cityDataRaw.filter(cityInfo => cityInfo.city !== null);
+      const cityDataRaw = await ctx.db
+        .selectDistinct({
+          city: photos.city,
+          country: photos.country,
+          countryCode: photos.countryCode,
+        })
+        .from(photos)
+        .where(whereClause)
+        .orderBy(photos.city);
 
-    // For each city, get the cover photo (most recent) and count of photos
-    const citySets = await Promise.all(
-      cityData.map(async (cityInfo) => {
-        const [coverPhoto] = await ctx.db
-          .select()
-          .from(photos)
-          .where(
-            and(
-              eq(photos.city, cityInfo.city!),
-              eq(photos.category, "portraits"),
-              eq(photos.visibility, "public")
-            )
-          )
-          .orderBy(desc(photos.dateTimeOriginal), desc(photos.createdAt))
-          .limit(1);
+      // Filter out null cities
+      const cityData = cityDataRaw.filter(cityInfo => cityInfo.city !== null);
 
-        const photoCount = await ctx.db
-          .$count(photos, and(
-            eq(photos.city, cityInfo.city!),
-            eq(photos.category, "portraits"),
-            eq(photos.visibility, "public")
-          ));
+      // For each city, get the cover photo (most recent) and count of photos
+      const citySets = await Promise.all(
+        cityData.map(async (cityInfo) => {
+          const coverWhere = input?.page
+            ? and(
+                eq(photos.city, cityInfo.city!),
+                eq(photos.category, "portraits"),
+                eq(photos.page, input.page),
+                eq(photos.visibility, "public")
+              )
+            : and(
+                eq(photos.city, cityInfo.city!),
+                eq(photos.category, "portraits"),
+                eq(photos.visibility, "public")
+              );
 
-        return {
-          id: `${cityInfo.city}-portraits`,
-          city: cityInfo.city,
-          country: cityInfo.country,
-          countryCode: cityInfo.countryCode,
+          const [coverPhoto] = await ctx.db
+            .select()
+            .from(photos)
+            .where(coverWhere)
+            .orderBy(desc(photos.dateTimeOriginal), desc(photos.createdAt))
+            .limit(1);
+
+          const photoCount = await ctx.db
+            .$count(photos, coverWhere);
+
+          return {
+            id: `${cityInfo.city}-portraits`,
+            city: cityInfo.city,
+            country: cityInfo.country,
+            countryCode: cityInfo.countryCode,
           coverPhoto: coverPhoto || null,
           photos: [], // We'll populate this when needed
           photoCount,
@@ -57,6 +66,17 @@ export const portraitsRouter = createTRPCRouter({
     );
 
     return citySets.filter(set => set.photoCount > 0);
+  }),
+
+  getPages: baseProcedure.query(async ({ ctx }) => {
+    // Get distinct pages for portraits category
+    const pages = await ctx.db
+      .selectDistinct({ page: photos.page })
+      .from(photos)
+      .where(and(eq(photos.category, "portraits"), isNotNull(photos.page)))
+      .orderBy(photos.page);
+
+    return pages.map(p => p.page).filter(Boolean);
   }),
 
   getOne: baseProcedure

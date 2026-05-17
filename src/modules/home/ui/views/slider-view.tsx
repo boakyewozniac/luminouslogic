@@ -18,6 +18,7 @@ export const SliderView = () => {
     trpc.home.getManyLikePhotos.queryOptions({ limit: 10 })
   );
 
+  console.log("Slider photos:", photos);
   if (photos.length === 0) {
     return (
       <EmptyState

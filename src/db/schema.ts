@@ -108,6 +108,7 @@ export const photos = pgTable(
     isFavorite: boolean("is_favorite").default(false).notNull(),
     visibility: photoVisibility("visibility").default("private").notNull(),
     category: photoCategory("category").default("travel").notNull(),
+    page: text("page"),
     aspectRatio: real("aspect_ratio").notNull(),
     width: real("width").notNull(),
     height: real("height").notNull(),
@@ -142,6 +143,7 @@ export const photos = pgTable(
     index("year_idx").on(sql`DATE_TRUNC('year', ${t.dateTimeOriginal})`),
     index("city_idx").on(t.city),
     index("category_idx").on(t.category),
+    index("page_idx").on(t.page),
   ]
 );
 

@@ -8,10 +8,17 @@ import { CityItem } from "../components/city-item";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useTRPC } from "@/trpc/client";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Button } from "@/components/ui/button";
 //@/components/city-item
 export const PortraitsView = () => {
   const trpc = useTRPC();
-  const { data } = useSuspenseQuery(trpc.portraits.getCitySets.queryOptions());
+  const [selectedPage, setSelectedPage] = useState<string | null>(null);
+
+  const { data } = useSuspenseQuery(
+    trpc.portraits.getCitySets.queryOptions({ page: selectedPage || undefined })
+  );
+
+  const { data: pages } = useSuspenseQuery(trpc.portraits.getPages.queryOptions());
 
   // Initialize with first city directly, no useEffect needed
   const [activeCity, setActiveCity] = useState(() => data?.[0] ?? null);
@@ -26,6 +33,30 @@ export const PortraitsView = () => {
       {/* RIGHT CONTENT - Scrollable */}
       <div className="w-full mt-3 lg:mt-0 lg:w-1/2 space-y-3 pb-3">
         <Introduction />
+
+        {/* Page filters */}
+        {pages.length > 0 && (
+          <div className="flex flex-wrap gap-2 px-3">
+            <Button
+              variant={selectedPage === null ? "default" : "outline"}
+              size="sm"
+              onClick={() => setSelectedPage(null)}
+            >
+              All
+            </Button>
+            {pages.map((page) => (
+              <Button
+                key={page}
+                variant={selectedPage === page ? "default" : "outline"}
+                size="sm"
+                onClick={() => setSelectedPage(page)}
+              >
+                {page}
+              </Button>
+            ))}
+          </div>
+        )}
+
         <div className="space-y-3">
           {data.map((city) => (
             <CityItem key={city.id} city={city} onMouseEnter={setActiveCity} />
