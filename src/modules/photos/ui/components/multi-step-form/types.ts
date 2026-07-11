@@ -16,7 +16,7 @@ export type FirstStepData = z.infer<typeof firstStepSchema>;
 export const secondStepSchema = z.object({
   title: z.string().min(1, { message: "Title is required" }),
   description: z.string().min(1, { message: "Description is required" }),
-  category: z.enum(["travel", "portraits", "portfolio"]).default("travel"),
+  category: z.enum(["travel", "portraits", "portfolio", "photo_journalism", "featured"]).default("travel"),
   page: z.string().optional(),
   visibility: z.enum(["private", "public"]).default("private"),
   latitude: z.number().optional(),

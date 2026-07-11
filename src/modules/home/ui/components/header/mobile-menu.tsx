@@ -18,6 +18,8 @@ const menuItems: MenuItem[] = [
   { label: "Travel", href: "/travel" },
   { label: "Portraits", href: "/portraits" },
   { label: "Portfolio", href: "/portfolio" },
+  { label: "Photo Journalism", href: "/photo-journalism" },
+  { label: "Featured", href: "/featured" },
   { label: "Discover", href: "/discover" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },

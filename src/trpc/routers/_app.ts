@@ -8,6 +8,8 @@ import { discoverRouter } from "@/modules/discover/server/procedures";
 import { travelRouter } from "@/modules/travel/server/procedures";
 import { portraitsRouter } from "@/modules/portraits/server/procedures";
 import { portfolioRouter } from "@/modules/portfolio/server/procedures";
+import { photoJournalismRouter } from "@/modules/photo-journalism/server/procedures";
+import { featuredRouter } from "@/modules/featured/server/procedures";
 import { blogRouter } from "@/modules/blog/server/procedures";
 import { dashboardRouter } from "@/modules/dashboard/server/procedures";
 
@@ -21,6 +23,8 @@ export const appRouter = createTRPCRouter({
   travel: travelRouter,
   portraits: portraitsRouter,
   portfolio: portfolioRouter,
+  photoJournalism: photoJournalismRouter,
+  featured: featuredRouter,
   blog: blogRouter,
   dashboard: dashboardRouter,
 });

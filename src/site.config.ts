@@ -13,49 +13,45 @@ import type { ContactCardTitle } from "@/components/contact-card";
 
 export const siteConfig = {
   /** Site name used in metadata, logo, and branding */
-  name: "ECarry",
+  name: "Power to the Photo",
 
   /** Tagline shown alongside name (e.g. "Photo", "Photography") */
-  tagline: "Photo",
+  tagline: "",
 
   /** Your role/title shown in profile cards and footer */
-  role: "Photographer",
+  role: "Challengin Narratives Through Authentic Imagery",
 
   /** Short bio shown on the home page profile card */
-  bio: "I'm ECarry, a photographer dedicated to capturing authentic moments and telling stories through creative and emotional imagery, wherever my journey takes me.",
+  bio: "ower to the Photo is dedicated to capturing authentic moments and telling powerful stories that challenge narratives and inspire meaningful change",
 
   /** Avatar image path (place your avatar in /public/avatar.jpg) */
-  avatar: "/avatar.jpg",
+  avatar: "/profile2.jpg",
 
   /** Initials used as avatar fallback */
-  initials: "EC",
+  initials: "KB",
 
   /** Site metadata for SEO */
   metadata: {
     title: {
-      template: "%s - ECarry Photography",
-      default: "ECarry Photography",
+      template: "%s - Power to the Photo",
+      default: "Power to the Photo",
     },
-    description: "ECarry Photography",
+    description: "Power to the Photo Photography",
   },
 
   /** Social links shown in profile card and footer */
   socialLinks: [
     {
       title: "Instagram",
-      href: "https://instagram.com/ekkooooooooooo0o0",
+      href: "https://instagram.com/powertothephoto",
     },
     {
       title: "GitHub",
-      href: "https://github.com/ecarry",
-    },
-    {
-      title: "Xiaohongshu",
-      href: "https://www.xiaohongshu.com/user/profile/66c84ba2000000001b01b3f1",
+      href: "https://github.com/boatengfrankenstein",
     },
     {
       title: "Contact me",
-      href: "mailto:lianshiliang93@gmail.com",
+      href: "mailto:powertothephoto@gmail.com",
       /** If true, this link gets the primary button style */
       primary: true,
     },
@@ -64,13 +60,13 @@ export const siteConfig = {
   /** Footer attribution */
   footer: {
     designCredit: {
-      name: "Pawel Gola",
-      href: "https://templates.gola.io/template/hanssen",
-    },
-    poweredBy: {
-      name: "ECarry",
-      href: "https://github.com/ecarry",
-    },
+      name: "Kwaku Boateng",
+      href: "",
+    }, 
+    // poweredBy: {
+    //   name: "Kwaku",
+    //   href: "https://github.com/boatengfrankenstein",
+    // },
   },
 
   /**
@@ -95,11 +91,11 @@ export const siteConfig = {
    * Each item has a brand and model name.
    */
   gear: [
-    { brand: "SONY", model: "Alpha 7RⅡ" },
+    { brand: "SONY", model: "Alpha 7RV" },
     { brand: "DJI", model: "Air 2S" },
-    { brand: "Tamron", model: "50-400mm F/4.5-6.3 Di III VC VXD" },
+    { brand: "SONY", model: "100mm F/2.8 G Master" },
     { brand: "Sigma", model: "35mm F/1.4 DG HSM" },
-    { brand: "Viltrox", model: "AF 40mm F/2.5 FE" },
+    { brand: "Viltrox", model: "AF 50mm F/1.4 FE" },
   ],
 } as const;
 

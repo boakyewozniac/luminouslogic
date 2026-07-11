@@ -96,6 +96,8 @@ export const photoCategory = pgEnum("photo_category", [
   "travel",
   "portraits",
   "portfolio",
+  "photo_journalism",
+  "featured",
 ]);
 
 export const photos = pgTable(

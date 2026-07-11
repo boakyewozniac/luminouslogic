@@ -19,24 +19,7 @@ const Footer = () => {
         </div>
       </div>
       <div className="grid lg:w-full grid-cols-1 lg:grid-cols-3 gap-7 lg:gap-14">
-        <FooterNav
-          title="Pages"
-          links={[
-            { title: "Home", href: "/" },
-            { title: "Travel", href: "/travel" },
-            { title: "Discover", href: "/discover" },
-            { title: "Blog", href: "/blog" },
-            { title: "About", href: "/about" },
-          ]}
-        />
-        <FooterNav
-          title="CMS"
-          links={[{ title: "Dashboard", href: "/dashboard" }]}
-        />
-        <FooterNav
-          title="Utility"
-          links={[{ title: "Screensaver", href: "/screensaver" }]}
-        />
+    
       </div>
 
       {/* Attribution */}
@@ -51,7 +34,7 @@ const Footer = () => {
           >
             {siteConfig.footer.designCredit.name}
           </a>
-          <span className="opacity-60">. Powered by </span>
+          {/* <span className="opacity-60">. Powered by </span>
           <a
             href={siteConfig.footer.poweredBy.href}
             target="_blank"
@@ -59,7 +42,7 @@ const Footer = () => {
             className="underline underline-offset-2"
           >
             {siteConfig.footer.poweredBy.name}
-          </a>
+          </a> */}
         </p>
       </div>
     </div>

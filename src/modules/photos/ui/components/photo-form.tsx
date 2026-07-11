@@ -210,6 +210,8 @@ export function PhotoForm({
                       <option value="travel">Travel</option>
                       <option value="portraits">Portraits</option>
                       <option value="portfolio">Portfolio</option>
+                      <option value="photo_journalism">Photo Journalism</option>
+                      <option value="featured">Featured</option>
                     </select>
                   </FormControl>
                   <FormMessage />

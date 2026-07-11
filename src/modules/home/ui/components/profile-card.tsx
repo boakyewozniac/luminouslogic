@@ -17,15 +17,18 @@ const ProfileCard = () => {
         >
           <div className="flex gap-4 items-center">
             {/* AVATAR  */}
-            <Avatar className="size-[60px]">
-              <AvatarImage src={siteConfig.avatar} alt="Avatar" />
+           {/* <Avatar className="size-[50px]"> 
+             <AvatarImage src={siteConfig.avatar} alt="Avatar" />
               <AvatarFallback>{siteConfig.initials}</AvatarFallback>
             </Avatar>
+           
+           */} 
+            
 
             {/* NAME  */}
             <div className="flex flex-col gap-[2px]">
               <h1 className="text-lg">{siteConfig.name}</h1>
-              <p className="text-sm text-text-muted">{siteConfig.role}</p>
+              <p className="text-sm italic text-text-muted">{siteConfig.role}</p>
             </div>
           </div>
 

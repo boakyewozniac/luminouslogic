@@ -56,7 +56,7 @@ const page = async () => {
             </ErrorBoundary>
           </Suspense>
 
-          <Footer />
+        {/**  <Footer />  */} 
         </div>
       </div>
     </HydrationBoundary>
